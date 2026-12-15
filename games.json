@@ -8,5 +8,65 @@
     "thumbnail": "svg:polytrack",
     "featured": true,
     "iframe": "<iframe id=\"app\" src=\"https://app-polytrack.kodub.com/0.6.3/?\" importance=\"high\" sandbox=\"allow-scripts allow-same-origin allow-top-navigation allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-downloads\" allow=\"autoplay;fullscreen;vr;xr-spatial-tracking;clipboard-write;screen-wake-lock\">Error: iframe is not supported</iframe>"
+  },
+  {
+    "id": "1v1-lol",
+    "title": "1v1 LOL",
+    "category": "Action",
+    "description": "Third-person arena building and tactical shooter duels across ramps, walls, and platforms.",
+    "controls": "WASD / Mouse / Build Keys",
+    "thumbnail": "svg:1v1lol",
+    "featured": false,
+    "iframe": "<iframe src=\"/1v1-lol.embed\" width=\"100%\" height=\"600px\" marginwidth=\"0\" marginheight=\"0\" frameborder=\"0\" id=\"iframehtml5\" allow=\"autoplay; fullscreen; picture-in-picture; cross-origin-isolated\" allowfullscreen=\"\" scrolling=\"no\" title=\"1v1 LOL\" data-wg-content=\"true\"></iframe>"
+  },
+  {
+    "id": "bloxdhop-io",
+    "title": "BloxdHop.io",
+    "category": "Parkour",
+    "description": "Voxel parkour and sandbox multiplayer worlds where you leap across floating obstacle courses.",
+    "controls": "WASD / Space / Mouse",
+    "thumbnail": "svg:bloxd",
+    "featured": false,
+    "iframe": "<iframe src=\"https://bloxd.io/\" title=\"BloxdHop.io\" allow=\"autoplay; fullscreen; pointer-lock\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "hole-io",
+    "title": "Hole.io",
+    "category": "Arcade",
+    "description": "Steer a growing sinkhole across the city to swallow props, vehicles, and rival players before time runs out.",
+    "controls": "Mouse / Touch / WASD",
+    "thumbnail": "svg:holeio",
+    "featured": false,
+    "iframe": "<iframe src=\"https://holeio.com/\" title=\"Hole.io\" allow=\"autoplay; fullscreen\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "ragdoll-archers",
+    "title": "Ragdoll Archers",
+    "category": "Action",
+    "description": "Physics-driven stickman archery duels featuring trick arrows, upgrades, and 2-player PvP.",
+    "controls": "Mouse Aim & Draw / 2P Keys",
+    "thumbnail": "svg:ragdollarchers",
+    "featured": false,
+    "iframe": "<iframe src=\"https://games.crazygames.com/en_US/ragdoll-archers/index.html\" title=\"Ragdoll Archers\" allow=\"autoplay; fullscreen; gamepad *\" allowfullscreen loading=\"lazy\"></iframe>"
+  },
+  {
+    "id": "super-star-car",
+    "title": "Super Star Car",
+    "category": "Racing",
+    "description": "Formula circuit racing with tight apex turns, drafting overtakes, and championship tracks.",
+    "controls": "WASD / Arrows / Space",
+    "thumbnail": "svg:superstarcar",
+    "featured": false,
+    "iframe": "<iframe src=\"https://lesson126.github.io/lesson302/lesson-51/\" title=\"Super Star Car\" allow=\"autoplay; fullscreen\" allowfullscreen loading=\"lazy\" scrolling=\"no\"></iframe>"
+  },
+  {
+    "id": "slope",
+    "title": "Slope",
+    "category": "Arcade",
+    "description": "Steer a high-speed rolling sphere down an endless 3D course while dodging red obstacles and sudden drops.",
+    "controls": "A & D / Left & Right Arrows",
+    "thumbnail": "svg:slope",
+    "featured": false,
+    "iframe": "<iframe src=\"https://lesson126.github.io/lesson302/lesson-26/\" title=\"Slope\" allow=\"autoplay; fullscreen\" allowfullscreen loading=\"lazy\" scrolling=\"no\"></iframe>"
   }
 ]

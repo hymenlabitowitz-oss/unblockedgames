@@ -165,6 +165,80 @@ function buildFallbackSvg(kind, title) {
         <rect x="178" y="144" width="16" height="8" rx="2" fill="#0f172a"/>
       </svg>`;
   }
+  if (kind === 'svg:1v1lol') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#0f172a"/>
+        <polygon points="36,154 116,90 116,154" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <polygon points="284,154 204,90 204,154" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="128" y="114" width="64" height="40" fill="#162033" stroke="rgba(148,163,184,0.35)" stroke-width="2"/>
+        <circle cx="160" cy="64" r="24" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="160" y1="32" x2="160" y2="48" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="160" y1="80" x2="160" y2="96" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="128" y1="64" x2="144" y2="64" stroke="#f59e0b" stroke-width="2"/>
+        <line x1="176" y1="64" x2="192" y2="64" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="160" cy="64" r="3.5" fill="#fde68a"/>
+      </svg>`;
+  }
+  if (kind === 'svg:bloxd') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#0b1220"/>
+        <rect x="44" y="114" width="52" height="36" rx="4" fill="#10b981" stroke="#34d399" stroke-width="2"/>
+        <rect x="122" y="88" width="52" height="36" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="200" y="62" width="52" height="36" rx="4" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>
+        <rect x="136" y="48" width="24" height="24" rx="3" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/>
+      </svg>`;
+  }
+  if (kind === 'svg:holeio') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#1e293b"/>
+        <rect x="38" y="30" width="38" height="38" rx="4" fill="#334155" stroke="rgba(148,163,184,0.3)"/>
+        <rect x="242" y="108" width="44" height="44" rx="4" fill="#334155" stroke="rgba(148,163,184,0.3)"/>
+        <rect x="52" y="118" width="28" height="28" rx="4" fill="#475569"/>
+        <rect x="234" y="34" width="30" height="30" rx="4" fill="#475569"/>
+        <ellipse cx="160" cy="96" rx="68" ry="42" fill="#f59e0b" opacity="0.22"/>
+        <ellipse cx="160" cy="96" rx="54" ry="33" fill="#070c16" stroke="#f59e0b" stroke-width="3"/>
+        <ellipse cx="160" cy="98" rx="36" ry="20" fill="#020617"/>
+      </svg>`;
+  }
+  if (kind === 'svg:ragdollarchers') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#0f172a"/>
+        <path d="M 88 38 Q 140 90 88 142" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <line x1="88" y1="38" x2="88" y2="142" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="78" y1="90" x2="218" y2="90" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="230,90 212,81 212,99" fill="#f59e0b"/>
+        <circle cx="256" cy="90" r="24" fill="#1e293b" stroke="#ef4444" stroke-width="3"/>
+        <circle cx="256" cy="90" r="10" fill="#ef4444"/>
+      </svg>`;
+  }
+  if (kind === 'svg:superstarcar') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#0b1220"/>
+        <path d="M 30 148 Q 160 66 290 148" fill="none" stroke="#1e293b" stroke-width="44" stroke-linecap="round"/>
+        <path d="M 30 148 Q 160 66 290 148" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="12 10"/>
+        <polygon points="122,94 198,94 214,110 106,110" fill="#ef4444"/>
+        <polygon points="146,82 178,82 186,94 138,94" fill="#f8fafc"/>
+        <rect x="114" y="106" width="18" height="10" rx="3" fill="#0f172a"/>
+        <rect x="188" y="106" width="18" height="10" rx="3" fill="#0f172a"/>
+      </svg>`;
+  }
+  if (kind === 'svg:slope') {
+    return `
+      <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
+        <rect width="320" height="180" fill="#070c16"/>
+        <polygon points="104,36 216,36 296,180 24,180" fill="#0f1f1c" stroke="#10b981" stroke-width="2"/>
+        <line x1="160" y1="36" x2="160" y2="180" stroke="rgba(16,185,129,0.35)" stroke-width="2"/>
+        <line x1="78" y1="90" x2="242" y2="90" stroke="rgba(16,185,129,0.3)" stroke-width="2"/>
+        <line x1="48" y1="138" x2="272" y2="138" stroke="rgba(16,185,129,0.3)" stroke-width="2"/>
+        <rect x="192" y="96" width="28" height="22" rx="3" fill="#ef4444"/>
+        <circle cx="144" cy="118" r="18" fill="#10b981" stroke="#6ee7b7" stroke-width="2.5"/>
+      </svg>`;
+  }
   return `
     <svg class="card-thumb-svg" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(title)}">
       <rect width="320" height="180" fill="#1e293b"/>
@@ -232,6 +306,8 @@ function parseIframeFromJson(game) {
     if (importance) iframe.setAttribute('importance', importance);
     const referrer = parsedIframe.getAttribute('referrerpolicy');
     if (referrer) iframe.setAttribute('referrerpolicy', referrer);
+    const scrolling = parsedIframe.getAttribute('scrolling');
+    if (scrolling) iframe.setAttribute('scrolling', scrolling);
   }
   return iframe;
 }
