@@ -24,10 +24,26 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          if (fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+          const staticDirs = ['games', 'images'];
+          for (const dir of staticDirs) {
+            const from = path.resolve(__dirname, dir);
+            const to = path.resolve(distDir, dir);
+            if (fs.existsSync(from)) {
+              fs.cpSync(from, to, { recursive: true, force: true });
+            }
+          }
+          const gamesJsonFrom = path.resolve(__dirname, 'games.json');
+          const gamesJsonTo = path.resolve(distDir, 'games.json');
+          if (fs.existsSync(gamesJsonFrom)) {
+            fs.cpSync(gamesJsonFrom, gamesJsonTo, { force: true });
           }
         },
       },

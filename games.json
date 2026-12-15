@@ -5,7 +5,7 @@
     "category": "Arcade",
     "description": "Collect ruby fruit across the tactical grid without colliding with your growing tail.",
     "controls": "Arrows / WASD / Swipe",
-    "thumbnail": "./src/assets/images/cover_grid_snake_1797311060039.jpg",
+    "thumbnail": "./images/cover_grid_snake.jpg",
     "featured": true,
     "iframe": "<iframe src=\"./games/snake.html\" title=\"Grid Snake\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
   },
@@ -15,7 +15,7 @@
     "category": "Arcade",
     "description": "Deflect the energy sphere with angled paddle bounces to clear layered brick formations.",
     "controls": "Mouse / A & D / Touch",
-    "thumbnail": "./src/assets/images/cover_brick_breaker_1797311060612.jpg",
+    "thumbnail": "./images/cover_brick_breaker.jpg",
     "featured": false,
     "iframe": "<iframe src=\"./games/breakout.html\" title=\"Brick Breaker\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
   },
@@ -35,7 +35,7 @@
     "category": "Arcade",
     "description": "Thread your paper glider cleanly through dusk monolith gaps and beat your distance record.",
     "controls": "Space / Click / Tap",
-    "thumbnail": "./src/assets/images/cover_sky_hopper_1797311059690.jpg",
+    "thumbnail": "./images/cover_sky_hopper.jpg",
     "featured": false,
     "iframe": "<iframe src=\"./games/flappy.html\" title=\"Sky Hopper\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
   },
@@ -45,7 +45,7 @@
     "category": "Strategy",
     "description": "Drop amber and ivory discs into the 7x6 frame to link four in a row against the tactical bot or a friend.",
     "controls": "Click Column / 1-7",
-    "thumbnail": "./src/assets/images/cover_four_in_row_1797311058693.jpg",
+    "thumbnail": "./images/cover_four_in_row.jpg",
     "featured": false,
     "iframe": "<iframe src=\"./games/connect4.html\" title=\"Four in a Row\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
   },
