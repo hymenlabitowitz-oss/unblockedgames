@@ -114,7 +114,7 @@
               Every game runs locally inside a clean, sand-boxed iframe loaded straight from the JSON catalog. Pick a category, save favorites, or jump right in.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn-primary btn-lg" id="hero-play-btn">Play Featured Game</button>
+              <button type="button" class="btn-primary btn-lg" id="hero-play-btn" hidden>Play Featured Game</button>
               <a href="#catalog" class="btn-secondary btn-lg">Browse Catalog</a>
             </div>
             <dl class="hero-stats">
@@ -133,19 +133,19 @@
             </dl>
           </div>
 
-          <div class="hero-feature-card" id="hero-feature-card">
+          <div class="hero-feature-card" id="hero-feature-card" hidden>
             <div class="hero-media-wrap">
               <img
-                src="./images/cover_grid_snake.jpg"
-                alt="Grid Snake featured game artwork"
+                src=""
+                alt=""
                 class="hero-media"
                 id="hero-feature-img"
                 referrerpolicy="no-referrer"
               />
               <div class="hero-media-scrim"></div>
               <div class="hero-media-caption">
-                <p class="caption-meta" id="hero-feature-meta">Featured · Arcade · Keyboard & Touch</p>
-                <h2 class="caption-title" id="hero-feature-title">Grid Snake</h2>
+                <p class="caption-meta" id="hero-feature-meta"></p>
+                <h2 class="caption-title" id="hero-feature-title"></h2>
               </div>
             </div>
           </div>
@@ -201,8 +201,8 @@
           <div class="games-grid" id="games-grid" aria-live="polite"></div>
 
           <div class="catalog-state" id="catalog-empty" hidden>
-            <h3 class="state-title">No matching games found</h3>
-            <p class="state-body">Try clearing your search filter or switching back to all categories.</p>
+            <h3 class="state-title" id="catalog-empty-title">No matching games found</h3>
+            <p class="state-body" id="catalog-empty-body">Try clearing your search filter or switching back to all categories.</p>
             <button type="button" class="btn-secondary" id="reset-filters-btn">Show All Games</button>
           </div>
 

@@ -199,6 +199,13 @@ input:focus-visible {
   transform: scale(0.98);
 }
 
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* Player Section */
 .player-section {
   padding-block: 28px 16px;
@@ -331,6 +338,10 @@ input:focus-visible {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 40px;
   align-items: stretch;
+}
+
+.hero-grid:has(.hero-feature-card[hidden]) {
+  grid-template-columns: 1fr;
 }
 
 .hero-copy {
