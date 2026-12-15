@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Hopper</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #162033;
+        --border: rgba(148, 163, 184, 0.2);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      .wrap {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        gap: 10px;
+      }
+      .hud {
+        width: 100%;
+        max-width: 680px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .hud-stats { display: flex; gap: 18px; }
+      .hud-stats strong { color: var(--accent); }
+      button {
+        border: 1px solid var(--border);
+        background: #1e293b;
+        color: var(--text);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #0f172a;
+        border-color: transparent;
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      .stage {
+        position: relative;
+        width: min(100%, 680px);
+        aspect-ratio: 16 / 10;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(11, 18, 32, 0.8);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+        padding: 20px;
+      }
+      .overlay[hidden] { display: none; }
+      .overlay h1 { margin: 0; font-size: 26px; }
+      .overlay p { margin: 0; color: var(--muted); font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hud">
+        <div class="hud-stats">
+          <span>Score: <strong id="score">0</strong></span>
+          <span>Best: <strong id="best">0</strong></span>
+        </div>
+        <button type="button" id="mute-btn">Sound: On</button>
+      </div>
+
+      <div class="stage">
+        <canvas id="canvas" width="680" height="425"></canvas>
+        <div class="overlay" id="overlay">
+          <h1 id="overlay-title">Sky Hopper</h1>
+          <p id="overlay-desc">Press Space, Click, or Tap to glide between the dusk monolith pillars.</p>
+          <button type="button" class="btn-primary" id="start-btn">Start Flight</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('score');
+      const bestEl = document.getElementById('best');
+      const overlay = document.getElementById('overlay');
+      const overlayTitle = document.getElementById('overlay-title');
+      const overlayDesc = document.getElementById('overlay-desc');
+      const startBtn = document.getElementById('start-btn');
+      const muteBtn = document.getElementById('mute-btn');
+      const BEST_KEY = 'ba_hopper_best';
+
+      let best = Number(localStorage.getItem(BEST_KEY) || 0);
+      bestEl.textContent = best;
+      let muted = false;
+      let audioCtx = null;
+
+      function chirp(freq, dur = 0.07) {
+        if (muted) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'sine';
+          o.frequency.value = freq;
+          g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start();
+          o.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+
+      let glider, pillars, score, state = 'TITLE', frame = 0, rafId = 0;
+
+      function spawnPillar(x) {
+        const gap = 132;
+        const topH = 54 + Math.random() * (canvas.height - gap - 120);
+        pillars.push({ x, w: 62, topH, gap, passed: false });
+      }
+
+      function startGame() {
+        glider = { x: 160, y: canvas.height / 2, vy: 0, r: 13 };
+        pillars = [];
+        score = 0;
+        frame = 0;
+        scoreEl.textContent = '0';
+        spawnPillar(canvas.width + 60);
+        spawnPillar(canvas.width + 310);
+        spawnPillar(canvas.width + 560);
+        state = 'PLAYING';
+        overlay.hidden = true;
+        flap();
+        cancelAnimationFrame(rafId);
+        loop();
+      }
+
+      function flap() {
+        if (state !== 'PLAYING') return;
+        glider.vy = -6.4;
+        chirp(480, 0.05);
+      }
+
+      function gameOver() {
+        state = 'GAME_OVER';
+        chirp(150, 0.25);
+        if (score > best) {
+          best = score;
+          localStorage.setItem(BEST_KEY, String(best));
+          bestEl.textContent = best;
+        }
+        overlayTitle.textContent = 'Flight Ended';
+        overlayDesc.textContent = `Pillars Cleared: ${score} · Best: ${best}`;
+        startBtn.textContent = 'Play Again';
+        overlay.hidden = false;
+      }
+
+      function update() {
+        frame++;
+        glider.vy += 0.34;
+        glider.y += glider.vy;
+
+        if (glider.y - glider.r < 0 || glider.y + glider.r > canvas.height) {
+          gameOver();
+          return;
+        }
+
+        for (const p of pillars) {
+          p.x -= 3.1;
+          if (!p.passed && p.x + p.w < glider.x) {
+            p.passed = true;
+            score++;
+            scoreEl.textContent = score;
+            chirp(700, 0.07);
+          }
+
+          const hitX = glider.x + glider.r - 3 > p.x && glider.x - glider.r + 3 < p.x + p.w;
+          const hitY = glider.y - glider.r + 3 < p.topH || glider.y + glider.r - 3 > p.topH + p.gap;
+          if (hitX && hitY) {
+            gameOver();
+            return;
+          }
+        }
+
+        if (pillars.length && pillars[0].x + pillars[0].w < -20) {
+          pillars.shift();
+          const lastX = pillars[pillars.length - 1].x;
+          spawnPillar(lastX + 250);
+        }
+      }
+
+      function draw() {
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.65, '#1e293b');
+        grad.addColorStop(1, '#334155');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Sun disc
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+        ctx.beginPath();
+        ctx.arc(540, 290, 68, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const p of pillars) {
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.fillRect(p.x, 0, p.w, p.topH);
+          ctx.strokeRect(p.x, -2, p.w, p.topH + 2);
+          const bottomY = p.topH + p.gap;
+          ctx.fillRect(p.x, bottomY, p.w, canvas.height - bottomY);
+          ctx.strokeRect(p.x, bottomY, p.w, canvas.height - bottomY + 2);
+        }
+
+        // Paper glider triangle
+        ctx.save();
+        ctx.translate(glider.x, glider.y);
+        ctx.rotate(Math.max(-0.45, Math.min(0.65, glider.vy * 0.07)));
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-14, -11);
+        ctx.lineTo(-8, 0);
+        ctx.lineTo(-14, 11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.moveTo(18, 0);
+        ctx.lineTo(-8, 0);
+        ctx.lineTo(-14, -11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop() {
+        if (state !== 'PLAYING') return;
+        update();
+        draw();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp') {
+          e.preventDefault();
+          if (state === 'PLAYING') flap();
+          else startGame();
+        }
+      });
+
+      canvas.addEventListener('pointerdown', () => {
+        if (state === 'PLAYING') flap();
+      });
+
+      startBtn.addEventListener('click', startGame);
+      muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+      });
+
+      glider = { x: 160, y: canvas.height / 2, vy: 0, r: 13 };
+      pillars = [];
+      draw();
+    </script>
+  </body>
+</html>

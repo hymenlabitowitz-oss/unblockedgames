@@ -1,0 +1,82 @@
+[
+  {
+    "id": "grid-snake",
+    "title": "Grid Snake",
+    "category": "Arcade",
+    "description": "Collect ruby fruit across the tactical grid without colliding with your growing tail.",
+    "controls": "Arrows / WASD / Swipe",
+    "thumbnail": "/src/assets/images/cover_grid_snake_1797311060039.jpg",
+    "featured": true,
+    "iframe": "<iframe src=\"/games/snake.html\" title=\"Grid Snake\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "brick-breaker",
+    "title": "Brick Breaker",
+    "category": "Arcade",
+    "description": "Deflect the energy sphere with angled paddle bounces to clear layered brick formations.",
+    "controls": "Mouse / A & D / Touch",
+    "thumbnail": "/src/assets/images/cover_brick_breaker_1797311060612.jpg",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/breakout.html\" title=\"Brick Breaker\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "2048-classic",
+    "title": "2048 Classic",
+    "category": "Puzzle",
+    "description": "Slide matching numbered tiles together to forge the 2048 tile with single-step undo.",
+    "controls": "Arrows / WASD / Swipe",
+    "thumbnail": "svg:2048",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/2048.html\" title=\"2048 Classic\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "sky-hopper",
+    "title": "Sky Hopper",
+    "category": "Arcade",
+    "description": "Thread your paper glider cleanly through dusk monolith gaps and beat your distance record.",
+    "controls": "Space / Click / Tap",
+    "thumbnail": "/src/assets/images/cover_sky_hopper_1797311059690.jpg",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/flappy.html\" title=\"Sky Hopper\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "four-in-row",
+    "title": "Four in a Row",
+    "category": "Strategy",
+    "description": "Drop amber and ivory discs into the 7x6 frame to link four in a row against the tactical bot or a friend.",
+    "controls": "Click Column / 1-7",
+    "thumbnail": "/src/assets/images/cover_four_in_row_1797311058693.jpg",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/connect4.html\" title=\"Four in a Row\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "minefield",
+    "title": "Minefield",
+    "category": "Puzzle",
+    "description": "Deduce hidden mine coordinates from adjacent cell counts across three board difficulties.",
+    "controls": "Left Reveal / Right Flag",
+    "thumbnail": "svg:minefield",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/minesweeper.html\" title=\"Minefield\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "paddle-rally",
+    "title": "Paddle Rally",
+    "category": "Sports",
+    "description": "Fast-paced tabletop rally against an adaptive CPU opponent or a second local player.",
+    "controls": "Mouse / W & S / Up & Down",
+    "thumbnail": "svg:pong",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/pong.html\" title=\"Paddle Rally\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "card-match",
+    "title": "Card Match",
+    "category": "Puzzle",
+    "description": "Flip geometric symbol cards and clear the table in as few moves and seconds as possible.",
+    "controls": "Click / Tap Cards",
+    "thumbnail": "svg:memory",
+    "featured": false,
+    "iframe": "<iframe src=\"/games/memory.html\" title=\"Card Match\" allow=\"fullscreen\" loading=\"lazy\" allowfullscreen></iframe>"
+  }
+]
