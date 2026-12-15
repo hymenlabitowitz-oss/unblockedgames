@@ -163,13 +163,27 @@ function escapeHtml(str) {
 function isSafeIframeSrc(src) {
   if (!src || typeof src !== 'string') return false;
   const trimmed = src.trim();
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+  if ((trimmed.startsWith('./') || trimmed.startsWith('/')) && !trimmed.startsWith('//')) return true;
   try {
-    const parsed = new URL(trimmed, window.location.origin);
+    const parsed = new URL(trimmed, window.location.href);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
   } catch {
     return false;
   }
+}
+
+let catalogBasePrefix = './';
+
+function resolveGameSrc(src) {
+  if (!src) return src;
+  const trimmed = src.trim();
+  if (catalogBasePrefix === './public/' && trimmed.startsWith('./games/')) {
+    return './public/' + trimmed.slice(2);
+  }
+  if (catalogBasePrefix === './public/' && trimmed.startsWith('/games/')) {
+    return './public' + trimmed;
+  }
+  return trimmed;
 }
 
 function parseIframeFromJson(game) {
@@ -177,13 +191,13 @@ function parseIframeFromJson(game) {
   const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
   const parsedIframe = doc.querySelector('iframe');
 
-  const src = parsedIframe ? parsedIframe.getAttribute('src') : game.iframeSrc;
-  if (!isSafeIframeSrc(src)) {
+  const rawSrc = parsedIframe ? parsedIframe.getAttribute('src') : game.iframeSrc;
+  if (!isSafeIframeSrc(rawSrc)) {
     throw new Error(`Invalid iframe src for game "${game.title}"`);
   }
 
   const iframe = document.createElement('iframe');
-  iframe.src = src;
+  iframe.src = resolveGameSrc(rawSrc);
   iframe.title = (parsedIframe && parsedIframe.getAttribute('title')) || game.title;
   iframe.allow = (parsedIframe && parsedIframe.getAttribute('allow')) || 'fullscreen; autoplay';
   iframe.loading = 'eager';
@@ -487,9 +501,17 @@ async function loadGamesCatalog() {
   els.catalogCountLabel.textContent = 'Loading catalog from games.json...';
 
   try {
-    const response = await fetch('/games.json', { cache: 'no-store' });
+    let response = await fetch('./games.json', { cache: 'no-store' });
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status} while loading /games.json`);
+      const fallback = await fetch('./public/games.json', { cache: 'no-store' });
+      if (fallback.ok) {
+        catalogBasePrefix = './public/';
+        response = fallback;
+      } else {
+        throw new Error(`HTTP ${response.status} while loading games.json`);
+      }
+    } else {
+      catalogBasePrefix = './';
     }
     const data = await response.json();
     if (!Array.isArray(data)) {
